@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/05-evaluation.md';
+const filePath = 'docs/05-evaluation.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Line 47: 19x19 to 15x15

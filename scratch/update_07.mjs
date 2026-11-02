@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/07-tactical-vcf-search.md';
+const filePath = 'docs/07-tactical-vcf-search.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Line 207: _pb to pb

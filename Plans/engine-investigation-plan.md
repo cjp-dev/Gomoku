@@ -136,6 +136,6 @@ flowchart TD
 ## Verification Plan
 
 ### Deliverable Inspection
-- Update `docs/brain/engine-comparison-report.md` to comprehensively detail the adaptive multithreading model, WebAssembly feasibility, and performance scaling.
+- Update `docs/engine-comparison-report.md` to comprehensively detail the adaptive multithreading model, WebAssembly feasibility, and performance scaling.
 - Update `walkthrough.md`.
 - Verify the solution builds cleanly (`dotnet build`) and all unit tests pass (`dotnet test`).

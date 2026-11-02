@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/README.md';
+const filePath = 'docs/README.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Line 32: Iterative deepening depth in flowchart
@@ -22,5 +22,5 @@ content = content.replace(
 );
 
 fs.writeFileSync(filePath, content.replace(/\n/g, '\r\n'), 'utf8');
-console.log('docs/brain/README.md updated successfully.');
+console.log('docs/README.md updated successfully.');
 

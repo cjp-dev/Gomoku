@@ -104,7 +104,7 @@ The web client runs entirely in the browser using WebAssembly Ahead-of-Time (AOT
   - **Touch Zones:** Touch-optimized target intersections ($> 32\text{ px}$ hit zones) allow accurate move placement on mobile screens.
 
 ### Integrated Brain Documentation Viewer (`Docs.razor`)
-The web application hosts the entire `docs/brain` repository directly at `/docs`, with the documentation viewer shared by the four games ([GameShell](https://github.com/cjp-dev/GameShell)'s `DocsViewer` and `BrainDocs`, registered with `AddBrainDocs` in `Program.cs`):
+The web application hosts the entire `docs` repository directly at `/docs`, with the documentation viewer shared by the four games ([GameShell](https://github.com/cjp-dev/GameShell)'s `DocsViewer` and `BrainDocs`, registered with `AddBrainDocs` in `Program.cs`):
 - Dynamic Markdown rendering via Markdig.
 - Mathematical equation rendering via KaTeX and diagram rendering via Mermaid.
 - Automatic table of contents generation and inter-chapter pager navigation.

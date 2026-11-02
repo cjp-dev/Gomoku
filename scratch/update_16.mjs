@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/16-glossary.md';
+const filePath = 'docs/16-glossary.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Update Adjacency & add Chebyshev Dilation under C and A

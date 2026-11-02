@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/17-references.md';
+const filePath = 'docs/17-references.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Correct Michał Czardybon's initial (M. instead of T.)

@@ -22,7 +22,7 @@ builder.Services.AddSingleton<BrowserDialogService>();
 builder.Services.AddSingleton<IDialogService>(services => services.GetRequiredService<BrowserDialogService>());
 builder.Services.AddSingleton<IGameFileService, BrowserGameFileService>();
 builder.Services.AddSingleton<ISoundService, BrowserSoundService>();
-builder.Services.AddBrainDocs("Gomoku .NET Architecture", "Gomoku", "https://github.com/cjp-dev/Gomoku/blob/main/docs/brain/");
+builder.Services.AddBrainDocs("Gomoku .NET Architecture", "Gomoku", "https://github.com/cjp-dev/Gomoku/blob/main/docs/");
 builder.Services.AddSingleton<ISettingsStore, LocalStorageSettingsStore>();
 builder.Services.AddSingleton<IEngineHost, WebEngineHost>();
 

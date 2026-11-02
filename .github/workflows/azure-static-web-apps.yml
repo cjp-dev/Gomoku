@@ -8,7 +8,7 @@ on:
       - 'src/Gomoku.Web.Engine/**'
       - 'src/Gomoku.App/**'
       - 'src/Gomoku.Core/**'
-      - 'docs/brain/**'
+      - 'docs/**'
       - 'Images/**'
       - 'external/GameShell'
       - 'external/GameShell/**'

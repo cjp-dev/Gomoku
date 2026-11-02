@@ -174,5 +174,5 @@ Hardware baseline: .NET 9.0 x64, AVX2 Bitboard Pattern Board.
 - Defaults to Depths 2, 4, 6, 8, 10 (guaranteed $< 15$ seconds total for all positions).
 
 ### Phase 2: Update Engine Documentation
-- Added summary table and theoretical explanation to `docs/brain/08-midgame-search.md` and `docs/brain/15-benchmarks-and-performance.md` citing the empirical branching factor reduction.
+- Added summary table and theoretical explanation to `docs/08-midgame-search.md` and `docs/15-benchmarks-and-performance.md` citing the empirical branching factor reduction.
 

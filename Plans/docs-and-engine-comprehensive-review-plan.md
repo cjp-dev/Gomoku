@@ -1,7 +1,7 @@
 # Comprehensive Review Plan: Documentation, Engine Lineage, Tests & Benchmarks
 
 ## Goal Description
-Conduct a systematic, rigorous review and reconciliation of all documentation in [`docs/brain/`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/) (17 chapters, diagrams, and supplementary reports) against:
+Conduct a systematic, rigorous review and reconciliation of all documentation in [`docs/`](file:///c:/Udvikling/Spil/Gomoku/docs/) (17 chapters, diagrams, and supplementary reports) against:
 1. **The Current Gomoku .NET Production Codebase:** [`Gomoku.Core`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Core), [`Gomoku.App`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.App), [`Gomoku.Wpf`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Wpf), [`Gomoku.Web`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Web), and [`Gomoku.Web.Engine`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Web.Engine).
 2. **The Original Carbon Engine:** [`Carbon-Gomoku-master`](file:///c:/Udvikling/Spil/Gomoku/Carbon-Gomoku-master) (Michał Czardybon, 2001–2006).
 3. **The Modern C++ Bitboard Engine:** [`Gomoku-main`](file:///c:/Udvikling/Spil/Gomoku/Gomoku-main) (Hanoi University of Science & Technology Group 01, 2025/2026).
@@ -36,7 +36,7 @@ Conduct a systematic, rigorous review and reconciliation of all documentation in
 > 1. **Primary Focus on Active Production Engine:** The documentation will primarily describe the active production engine (`CarbonBitboardAiPlayer` and `BitboardPatternBoard`). Historical architectures (`BaselineCarbon` and `Carbon-X`) are explicitly labeled in dedicated "Architectural Evolution" callouts.
 > 2. **Fix All Uncovered Discrepancies:** All identified discrepancies (Chebyshev dilation candidate generation vs `Adj1/Adj2`, VCF cell references, 15x15 standard vs 19x19, etc.) are being corrected as part of this review.
 > 3. **Preserve Regression Baselines:** `BaselineCarbonAiPlayer` and `CarbonXAiPlayer` are retained in `Gomoku.Core` as regression baselines for `MatchRunner`, with clarified docstrings.
-> 4. **Retain Reports as Appendices A and B:** `engine-comparison-report.md` and `single-threaded-match-investigation-report.md` are retained in `docs/brain/` as Chapter Appendices A and B.
+> 4. **Retain Reports as Appendices A and B:** `engine-comparison-report.md` and `single-threaded-match-investigation-report.md` are retained in `docs/` as Chapter Appendices A and B.
 > 5. **Benchmark Tool Modernization:** `tools/Gomoku.Benchmark/Program.cs` has been modernized to benchmark `BitboardPatternBoard` and `CarbonBitboardAiPlayer` (across 1T, 2T, 4T, 8T) alongside `PatternBoard` and `Bitboard15`.
 
 ---
@@ -75,7 +75,7 @@ flowchart TD
     Phase2 --> Phase3["Phase 3: Search, Parallelism & Memory Audit<br/>(Chapters 08–10: Lazy SMP, LockFree TT, Opening Book)"]
     Phase3 --> Phase4["Phase 4: App Architecture, GUI & Clients Audit<br/>(Chapters 01, 11–14: MVVM, Web WASM Engine, Settings Dialog)"]
     Phase4 --> Phase5["Phase 5: Empirical Benchmarks, Glossary & References<br/>(Chapters 15–17, Appendices: Benchmark Numbers, Citations)"]
-    Phase5 --> Phase6["Phase 6: Solution-Wide Verification & In-App Sync<br/>(dotnet test, dotnet build, CopyBrainDocs verification)"]
+    Phase5 --> Phase6["Phase 6: Solution-Wide Verification & In-App Sync<br/>(dotnet test, dotnet build, CopyDocs verification)"]
 ```
 
 ### Phase 1: Test & Benchmark Suite Audit & Rationalization
@@ -143,7 +143,7 @@ flowchart TD
 
 ### Phase 6: Solution-Wide Verification & In-App Sync
 1. Run automated test suite: `dotnet test`.
-2. Build solution: `dotnet build` (which automatically triggers `CopyBrainDocs` to copy `docs/brain/**` into `src/Gomoku.Web/wwwroot/content/brain/`).
+2. Build solution: `dotnet build` (which automatically triggers `CopyDocs` to copy `docs/**` into `src/Gomoku.Web/wwwroot/content/docs/`).
 3. Verify that all markdown links (`file:///`) and KaTeX math formulas render correctly.
 
 ---
@@ -165,6 +165,6 @@ flowchart TD
   ```
 
 ### Manual Verification
-- Review updated `docs/brain/` chapters side-by-side with source files in `src/Gomoku.Core` and reference files in `Carbon-Gomoku-master` and `Gomoku-main`.
+- Review updated `docs/` chapters side-by-side with source files in `src/Gomoku.Core` and reference files in `Carbon-Gomoku-master` and `Gomoku-main`.
 - Open the web application and verify that the in-app documentation viewer (`/docs`) displays all updated chapters, math formulas, and diagrams seamlessly.
 

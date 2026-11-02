@@ -77,11 +77,11 @@ Total execution time across all 4 positions and all depths was **6.5 seconds**, 
 
 ## 4. Documentation Synchronized
 
-1. **[08-midgame-search.md](file:///c:/Udvikling/Spil/Gomoku/docs/brain/08-midgame-search.md):**
+1. **[08-midgame-search.md](file:///c:/Udvikling/Spil/Gomoku/docs/08-midgame-search.md):**
    - Added `## Search Efficiency & Branching Factor Reduction`.
    - Documented the Branching Factor Hierarchy ($B_{\text{legal}}$ vs $B_{\text{cand}}$ vs Knuth-Moore bound vs $b_{\text{eff}}$).
    - Added explanation for why $b_{\text{eff}} \approx 2.80\text{ to }4.44$ beats the theoretical $\sqrt{B_{\text{cand}}} \approx 6.0\text{ to }7.9$ lower bound (TT cuts, killer/history heuristics, threat cuts).
-2. **[15-benchmarks-and-performance.md](file:///c:/Udvikling/Spil/Gomoku/docs/brain/15-benchmarks-and-performance.md):**
+2. **[15-benchmarks-and-performance.md](file:///c:/Udvikling/Spil/Gomoku/docs/15-benchmarks-and-performance.md):**
    - Added `--efficiency` CLI invocation snippet to `## Benchmark suite (Gomoku.Benchmark)`.
    - Added `### 6. Search Efficiency & Theoretical Branching Factor Reduction` containing the 4 canonical position comparison tables.
    - Updated the `Where in the code` index table to cite `SearchEfficiencyBenchmark.cs`.

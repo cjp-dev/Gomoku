@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/14-gui-and-settings.md';
+const filePath = 'docs/14-gui-and-settings.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Mermaid diagram: update iterative deepening depth

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const dir = 'docs/brain';
+const dir = 'docs';
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
 let total = 0;
 const blockDetails = [];
@@ -43,5 +43,5 @@ files.forEach(f => {
   total += count;
 });
 
-console.log(`\nTotal fenced code blocks across docs/brain: ${total}`);
+console.log(`\nTotal fenced code blocks across docs: ${total}`);
 

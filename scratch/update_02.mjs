@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/02-board-and-geometry.md';
+const filePath = 'docs/02-board-and-geometry.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Update Sentinel padding & memory layout

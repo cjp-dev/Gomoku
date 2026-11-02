@@ -2,7 +2,7 @@
 
 We completed the full investigation, .NET porting, benchmark harness, and a 100-game head-to-head tournament comparing the baseline **Carbon AI** with the new bitboard-based **Carbon-X** engine.
 
-The full comparative analysis is detailed in [`docs/brain/engine-comparison-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/engine-comparison-report.md).
+The full comparative analysis is detailed in [`docs/engine-comparison-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/engine-comparison-report.md).
 
 ---
 

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const dir = 'docs/brain';
+const dir = 'docs';
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
 
 const checkList = [

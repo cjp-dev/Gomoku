@@ -18,7 +18,7 @@ The purpose of this investigation is to:
    * **A subtle bug or semantic discrepancy** between `LockFreeTranspositionTable` and `TranspositionTable` (e.g., replacement logic, evaluation sign-extension, bound handling).
    * **Candidate tie-breaking differences** between `Span<T>.Sort` and `Array.Sort`.
    * **Wall-clock timing jitter** (e.g., reaching Depth 5 on move 6 in one engine because Depth 4 took 28 ms vs 32 ms, while the other stopped at Depth 4 due to the `t1 + 5 * td >= stopTime` threshold).
-4. Produce a detailed findings document: `docs/brain/single-threaded-match-investigation-report.md`.
+4. Produce a detailed findings document: `docs/single-threaded-match-investigation-report.md`.
 
 ---
 
@@ -68,7 +68,7 @@ graph TD
     S2["Step 2: Replay Positions #1, #2, #5, #24 under 0.2s<br/>Capture exact divergence plies, chosen moves, depths, times"]
     S3["Step 3: Deterministic Replay under Fixed Depth<br/>Replay same positions at Fixed Depth 4 & 5 (0ms jitter)<br/>Determine if divergence persists without clock"]
     S4["Step 4: Transposition Table Parity Verification<br/>Run 10,000 store/probe cycles on identical boards<br/>Verify 100% bit-for-bit score and move parity"]
-    S5["Step 5: Synthesize Findings Document<br/>Write docs/brain/single-threaded-match-investigation-report.md"]
+    S5["Step 5: Synthesize Findings Document<br/>Write docs/single-threaded-match-investigation-report.md"]
 
     S1 --> S2
     S2 --> S3
@@ -103,7 +103,7 @@ Add a targeted unit test `TranspositionTableParityTests.cs` that feeds 5,000 tac
 
 ### Step 5: Deliver Comprehensive Investigation Report
 Write the final report to:
-`docs/brain/single-threaded-match-investigation-report.md`
+`docs/single-threaded-match-investigation-report.md`
 detailing the exact causes, game logs, and recommendations.
 
 ---

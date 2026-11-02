@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/03-rules-and-variants.md';
+const filePath = 'docs/03-rules-and-variants.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Data structures table

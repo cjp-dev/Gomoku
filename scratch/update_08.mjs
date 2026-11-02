@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/08-midgame-search.md';
+const filePath = 'docs/08-midgame-search.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Sequence diagram: CarbonBitboardAiPlayer

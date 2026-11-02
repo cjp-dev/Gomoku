@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const dir = 'docs/brain';
+const dir = 'docs';
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort();
 
 // Core files in src/Gomoku.Core
@@ -23,7 +23,7 @@ const allCode = csharpFiles.map(f => fs.readFileSync(f, 'utf8')).join('\n');
 
 console.log(`Loaded ${csharpFiles.length} C# source files across src/.`);
 
-// Check suspicious keywords in docs/brain
+// Check suspicious keywords in docs
 const suspiciousPatterns = [
   { pattern: /depth\s*\+=\s*2/g, desc: "Step-by-2 iterative deepening (depth += 2)" },
   { pattern: /Adj1/g, desc: "Obsolete Moore adjacency counter Adj1" },

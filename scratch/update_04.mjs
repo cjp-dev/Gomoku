@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/04-pattern-bitboards-and-lookup-tables.md';
+const filePath = 'docs/04-pattern-bitboards-and-lookup-tables.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Prior formula update

@@ -13,7 +13,7 @@ The project follows **Clean Architecture** to ensure complete decoupling between
   - Computer Settings modal dialog and time controls matching Stello and Connect-4 (`Board size`, `Fixed depth`, `Time per move`, `Time per game`, AI Engine selection).
 - **Web Client:** Blazor WebAssembly application (`Gomoku.Web`) with Ahead-Of-Time (AOT) compilation, sharing the exact same core engine and app layer.
 - **Deployment:** Automated CI/CD deploying the Blazor WebAssembly static files to **Azure Static Web Apps** via GitHub Actions, following the deployment method in `C:\Udvikling\Spil\Stello\.github\workflows\azure-static-web-apps.yml`.
-- **Documentation:** Comprehensive architectural and engine documentation in `docs/brain/`, following the numbered chapter format and technical depth of `C:\Udvikling\Spil\Connect-4\docs\brain` and `C:\Udvikling\Spil\Stello\docs\brain`. The documentation is served directly inside the web client via Markdig markdown rendering.
+- **Documentation:** Comprehensive architectural and engine documentation in `docs/`, following the numbered chapter format and technical depth of `C:\Udvikling\Spil\Connect-4\docs` and `C:\Udvikling\Spil\Stello\docs`. The documentation is served directly inside the web client via Markdig markdown rendering.
 
 ### 1.1 Inspiration & Engine Heritage: Carbon Gomoku
 The AI engine architecture draws direct inspiration from **Carbon Gomoku**, an acclaimed, highly optimized Gomoku program created by Polish developer **Michał Czardybon** (located in the project folder under `Carbon-Gomoku-master`). 
@@ -199,7 +199,7 @@ Gomoku/
 ### 3.4 `Gomoku.Web` (Blazor WebAssembly)
 * High-performance browser client using Blazor WebAssembly targeting .NET 10 with Ahead-Of-Time (AOT) compilation enabled for Release builds (`<RunAOTCompilation>true</RunAOTCompilation>`).
 * Responsive SVG/HTML5 board design inspired by Stello and Connect-4, automatically scaling to 15x15, 19x19, or 20x20.
-* Integrated `/docs` route rendering `docs/brain` markdown chapters using Markdig.
+* Integrated `/docs` route rendering `docs` markdown chapters using Markdig.
 * Targets Azure Static Web Apps with automated GitHub Actions deployment.
 
 ---
@@ -347,11 +347,11 @@ Configurable via `Game -> Settings...` dialog:
 | Phase | Milestone | Deliverables | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | **Core Domain & Multi-Size Rule Engine** | • Board representation supporting 15x15, 19x19, 20x20<br>• Incremental 5-in-a-row detection in all 4 directions<br>• Win/loss/draw terminal condition verification<br>• Variant rules: Exact 5 and Renju foul detection (`checkForbid`)<br>• 100% test coverage on move edge cases, center moves, and overlines | **PLANNED** |
-| **Phase 1.5** | **Engine Documentation (`docs/brain`)** | • Create `docs/brain/` structure matching Stello & Connect-4<br>• `README.md` (The Gomoku brain on one page)<br>• `01-overview.md` (Architecture, life of a move)<br>• `02-board-and-coordinates.md` (15x15, 19x19, 20x20 grids, star points, indexing)<br>• `03-rules-and-patterns.md` (Win conditions, Exact 5, Renju fouls)<br>• `04-game-record.md` (GameSession, history, SGF format) | **PLANNED** |
+| **Phase 1.5** | **Engine Documentation (`docs`)** | • Create `docs/` structure matching Stello & Connect-4<br>• `README.md` (The Gomoku brain on one page)<br>• `01-overview.md` (Architecture, life of a move)<br>• `02-board-and-coordinates.md` (15x15, 19x19, 20x20 grids, star points, indexing)<br>• `03-rules-and-patterns.md` (Win conditions, Exact 5, Renju fouls)<br>• `04-game-record.md` (GameSession, history, SGF format) | **PLANNED** |
 | **Phase 2** | **Shared App Layer & WPF Desktop GUI** | • `Gomoku.App` shared ViewModels & game coordinator<br>• `Gomoku.Wpf` desktop application<br>• Responsive vector board rendering with dynamic star points for 15x15, 19x19, 20x20<br>• Click-to-place, hover preview, last move marker & winning line highlight<br>• Turn management, Undo/Redo, and sound effects | **PLANNED** |
 | **Phase 3** | **AI Engines, Analysis & Game Records** | • Port `SimpleAiPlayer` from Carbon's `AISimple`<br>• Port `PatternEngine` (`pattern[4][2]`, `CONFIG`, `COUNT5`, `PRIOR`, `STATUS1`, `STATUS4`)<br>• Port `CarbonAiPlayer` with Alpha-Beta, Iterative Deepening & `quickWinSearch`<br>• Real-time **Analysis Pane** (Move, Depth, Score, Best Move, Nodes, Speed, Time)<br>• Full **Save & Load** system (SGF and coordinate format supporting all board sizes)<br>• Document chapters `05-evaluation-and-heuristics.md`, `06-move-ordering-and-candidates.md`, `07-search-and-quickwin.md` | **PLANNED** |
 | **Phase 4** | **Computer Settings, Time Controls & Engine Polish** | • **Computer Settings Dialog** matching Stello & Connect-4 (Board Size, Engine, Depth, Time per move, Time per game, TT size, Variant)<br>• **Chess clock / time management** (`MATCH_SPARE`, `TIMEOUT_PREVENT`, clock refund on undo)<br>• **Transposition Table** (Triple-hash Zobrist signatures, 80-bit keys, replacement policies)<br>• **Empirical benchmark runner** (`tools/Gomoku.Benchmark`) verifying node cutoffs across 15x15 and 19x19<br>• Document chapters `08-transposition-table.md`, `09-time-control.md` | **PLANNED** |
-| **Phase 5** | **Blazor WebAssembly Client & Deployment** | • `Gomoku.Web` project with .NET 10 WebAssembly AOT<br>• Responsive Web board UI dynamically scaling to 15x15, 19x19, 20x20<br>• Integrated `/docs` viewer rendering `docs/brain` using Markdig<br>• CI/CD pipeline: `.github/workflows/azure-static-web-apps.yml`<br>• Automated deployment to Azure Static Web Apps | **PLANNED** |
+| **Phase 5** | **Blazor WebAssembly Client & Deployment** | • `Gomoku.Web` project with .NET 10 WebAssembly AOT<br>• Responsive Web board UI dynamically scaling to 15x15, 19x19, 20x20<br>• Integrated `/docs` viewer rendering `docs` using Markdig<br>• CI/CD pipeline: `.github/workflows/azure-static-web-apps.yml`<br>• Automated deployment to Azure Static Web Apps | **PLANNED** |
 
 ---
 

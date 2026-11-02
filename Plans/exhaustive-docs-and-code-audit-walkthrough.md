@@ -12,7 +12,7 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
 ### A. Candidate Generation: Chebyshev Dilation vs. Obsolete Adjacency Counters
 - **The Issue:** Chapters 02 and 06 described candidate move gathering using 1-ring (`Adj1`) and 2-ring (`Adj2`) stone counters from the classical 2D `PatternBoard.cs` and `Carbon-Gomoku-master` (which required incrementing and decrementing 24 individual cell counters on every make and undo).
 - **The Reconciliation:**
-  - In [`02-board-and-geometry.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/02-board-and-geometry.md) and [`06-move-generation-and-ordering.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/06-move-generation-and-ordering.md), documented the actual production implementation in [`BitboardPatternBoard.cs`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Core/Engine/BitboardPatternBoard.cs):
+  - In [`02-board-and-geometry.md`](file:///c:/Udvikling/Spil/Gomoku/docs/02-board-and-geometry.md) and [`06-move-generation-and-ordering.md`](file:///c:/Udvikling/Spil/Gomoku/docs/06-move-generation-and-ordering.md), documented the actual production implementation in [`BitboardPatternBoard.cs`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Core/Engine/BitboardPatternBoard.cs):
     - Row stone occupancy stored in `uint[] Occupied`, updated in **1 single CPU cycle** (`Occupied[by] |= (1u << bx)` on make, `Occupied[by] ^= (1u << bx)` on undo). Zero neighbor array writes.
     - Candidate rows dynamically dilated across Chebyshev distance 2 ($L_\infty \le 2$) via `DilateRow` bitwise shifts.
     - Candidate extraction via hardware trailing zero count (`BitOperations.TrailingZeroCount(mask)`).
@@ -23,13 +23,13 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
 ### B. Tactical VCF Solver (`QuickWinSearch`) Snippets
 - **The Issue:** Chapter 07 displayed code snippets referencing `ref PatternBoard.Cell c = ref _pb.Cells[x, y]` and checking `(c.Adj1 != 0 || c.Adj2 != 0)`.
 - **The Reconciliation:**
-  - In [`07-tactical-vcf-search.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/07-tactical-vcf-search.md), updated `QuickWinSearch` to `BitboardPatternBoard pb`, referencing `ref BitboardPatternBoard.Cell c = ref pb.GetCell(x, y)` and checking `c.GetStatus4(opp) == CarbonTables.ThreatA` without obsolete adjacency checks.
+  - In [`07-tactical-vcf-search.md`](file:///c:/Udvikling/Spil/Gomoku/docs/07-tactical-vcf-search.md), updated `QuickWinSearch` to `BitboardPatternBoard pb`, referencing `ref BitboardPatternBoard.Cell c = ref pb.GetCell(x, y)` and checking `c.GetStatus4(opp) == CarbonTables.ThreatA` without obsolete adjacency checks.
   - Highlighted the contrast between Carbon's `QuickWinSearch` (depth-first branch-and-bound using live `GetNSt` threat counts) and `Gomoku-main`'s `vcf_search`.
 
 ### C. Transposition Table: Stockfish Lock-Free XOR Checksum
 - **The Issue:** Chapter 09 only described the old single-threaded `TranspositionTable.cs` struct with sequential padding and `ulong Key`.
 - **The Reconciliation:**
-  - In [`09-transposition-table.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/09-transposition-table.md), documented the production [`LockFreeTranspositionTable.cs`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Core/AI/LockFreeTranspositionTable.cs):
+  - In [`09-transposition-table.md`](file:///c:/Udvikling/Spil/Gomoku/docs/09-transposition-table.md), documented the production [`LockFreeTranspositionTable.cs`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Core/AI/LockFreeTranspositionTable.cs):
     - 16-byte lock-free entry: `ulong KeyXorData`, `ulong Data`.
     - Stockfish XOR-checksum technique: `KeyXorData = Key ^ Data`.
     - Verification: `(keyXorData ^ data) == key` detects torn reads instantly across concurrent threads with strictly zero mutexes or spinlocks.
@@ -40,13 +40,13 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
 - **The Reconciliation:**
   - Added Section 2: `BenchmarkBitboardPatternBoard` measuring 1D make/undo throughput alongside `PatternBoard` and `Bitboard15`.
   - Updated Section 6: `BenchmarkCarbonSearchAsync` to benchmark `CarbonBitboardAiPlayer` across 1T, 2T, 4T, and 8T on standard $15 \times 15$ boards, comparing against `BaselineCarbonAiPlayer (1T)`.
-  - Re-ran the benchmark suite and updated [`15-benchmarks-and-performance.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/15-benchmarks-and-performance.md) with verified numbers.
+  - Re-ran the benchmark suite and updated [`15-benchmarks-and-performance.md`](file:///c:/Udvikling/Spil/Gomoku/docs/15-benchmarks-and-performance.md) with verified numbers.
 
 ### E. Appendices Retention & In-App Routing
-- **The Issue:** `engine-comparison-report.md` and `single-threaded-match-investigation-report.md` were sitting unindexed in `docs/brain/`.
+- **The Issue:** `engine-comparison-report.md` and `single-threaded-match-investigation-report.md` were sitting unindexed in `docs/`.
 - **The Reconciliation:**
-  - Renamed to [`appendix-a-engine-comparison-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/appendix-a-engine-comparison-report.md) and [`appendix-b-single-threaded-match-investigation-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/appendix-b-single-threaded-match-investigation-report.md).
-  - Linked in [`docs/brain/README.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/README.md).
+  - Renamed to [`appendix-a-engine-comparison-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/appendix-a-engine-comparison-report.md) and [`appendix-b-single-threaded-match-investigation-report.md`](file:///c:/Udvikling/Spil/Gomoku/docs/appendix-b-single-threaded-match-investigation-report.md).
+  - Linked in [`docs/README.md`](file:///c:/Udvikling/Spil/Gomoku/docs/README.md).
   - Enhanced [`BrainDocs.cs`](file:///c:/Udvikling/Spil/Gomoku/src/Gomoku.Web/Services/BrainDocs.cs) regex to support `appendix-[a-z]` slugs and map chapter badges cleanly to `A` and `B` in the in-app Docs reader navigation.
 
 ### F. Architectural Baselines Annotation in Code
@@ -59,7 +59,7 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
     - `CarbonBitboardAiPlayer.cs`: `for (int depth = ...; depth <= maxTargetDepth; depth++)`
     - `Carbon-Gomoku-master` (`AICarbon.cpp` L131): `for(depth = 2; depth <= 50; depth++)`
     - `Gomoku-main` (`engine.hpp` L700): `for (int depth = start_depth; depth <= max_depth; ++depth)`
-  - Corrected [`08-midgame-search.md`](file:///c:/Udvikling/Spil/Gomoku/docs/brain/08-midgame-search.md) to document single-ply progression and explained why it is essential:
+  - Corrected [`08-midgame-search.md`](file:///c:/Udvikling/Spil/Gomoku/docs/08-midgame-search.md) to document single-ply progression and explained why it is essential:
     1. **Clock Allocation Granularity:** With branching factor $b_{\text{eff}} \approx 4\text{ to }8$, jumping by 2 plies multiplies search time by $16\times$ to $64\times$, making clock management far too coarse.
     2. **TT Move Ordering Seeding:** Every completed depth $D$ seeds the transposition table for depth $D+1$.
     3. **Depth Parity Protection:** Proved that the TT depth parity check `((entry.Depth ^ h) & 1) == 0` exists precisely because search depths alternate between odd and even plies.
@@ -98,7 +98,7 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
 ### Automated Documentation Linter
 - Executed: `node scratch/verify_all_docs.mjs`
 - Results:
-  - Checked all 20 markdown files in `docs/brain/`.
+  - Checked all 20 markdown files in `docs/`.
   - Zero obsolete patterns (`depth += 2`, `Cand[64]`, uncontained `Adj1/Adj2`).
   - Zero broken cross-chapter links.
 
@@ -119,5 +119,5 @@ This review audited the 17 chapters, diagrams, tests, and benchmarks in Gomoku .
 
 ### Build & In-App Docs Sync
 - Executed: `dotnet build`
-- Result: **0 Warnings, 0 Errors**. The `CopyBrainDocs` MSBuild target copied all updated markdown chapters and appendices directly into `src/Gomoku.Web/wwwroot/content/brain/`.
+- Result: **0 Warnings, 0 Errors**. The `CopyDocs` MSBuild target copied all updated markdown chapters and appendices directly into `src/Gomoku.Web/wwwroot/content/docs/`.
 

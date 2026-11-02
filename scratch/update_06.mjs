@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/06-move-generation-and-ordering.md';
+const filePath = 'docs/06-move-generation-and-ordering.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Bitwise Candidate Extraction snippet

@@ -15,7 +15,7 @@ In addition, our code audit uncovered **six Gomoku-specific bugs and bottlenecks
 3. **Hardcoded 250ms UI Delay Inside `Gomoku.Core` (`CarbonAiPlayer.cs:83, 116` & `SimpleAiPlayer.cs:43`)**: Both AI engines call `await Task.Delay(250, cancellationToken)` inside `Gomoku.Core` on center opening and opening book moves whenever `progress != null`, leaking UI pacing policy into the core library and slowing down unit tests.
 4. **Dead-End `CancelSearchCommand` (`MainViewModel.cs:503-513`)**: Canceling an AI search leaves the game in `InProgress` with `SideToMove` still set to the computer player, permanently stranding the game in a state where neither human nor computer can move. Furthermore, `Gomoku.Web` exposes neither `CancelSearchCommand` nor a `MoveNowCommand` (`Ctrl+M`).
 5. **Unimplemented Board Themes (`GameSettings.cs:58`, `SettingsViewModel.cs:99-103`)**: `GameSettings.ThemeName` and `SettingsViewModel.AvailableThemes` (`"Wood"`, `"Dark"`, `"Classic"`) are defined in the ViewModels, but `Board.razor` and `DialogHost.razor` hardcode the wood theme and never expose or render `"Dark"` or `"Classic"`.
-6. **Broken Anchor Scrolling & Missing `docs.css` in Documentation (`Docs.razor:118, 152`)**: `Docs.razor` calls `_module.InvokeVoidAsync("scrollTo", _article, fragment)` (passing 2 arguments to `docs.js`'s 1-argument `scrollTo(fragment)`, which turns `_article` into `"[object HTMLElement]"` and breaks `#heading` navigation), ignores KaTeX/Mermaid render errors, lacks the dedicated `wwwroot/css/docs.css` stylesheet, and has stale renamed chapter files left in `wwwroot/content/brain`.
+6. **Broken Anchor Scrolling & Missing `docs.css` in Documentation (`Docs.razor:118, 152`)**: `Docs.razor` calls `_module.InvokeVoidAsync("scrollTo", _article, fragment)` (passing 2 arguments to `docs.js`'s 1-argument `scrollTo(fragment)`, which turns `_article` into `"[object HTMLElement]"` and breaks `#heading` navigation), ignores KaTeX/Mermaid render errors, lacks the dedicated `wwwroot/css/docs.css` stylesheet, and has stale renamed chapter files left in `wwwroot/content/docs`.
 
 ---
 
@@ -29,7 +29,7 @@ In addition, our code audit uncovered **six Gomoku-specific bugs and bottlenecks
 | **4. Cancellation & "Move Now"** | **Poor** — No `MoveNowCommand` (`Ctrl+M`); `CancelSearchCommand` stranded games; aborted `Minimax` subtrees corrupted `best` score; no COOP/COEP headers. | **Excellent** — `MoveNowCommand` (`Ctrl+M` + UI button) + `SharedArrayBuffer` cooperative worker signaling preserving the 16 MB TT. | **Excellent** — Full parity: `MoveNowCommand` (`Ctrl+M` + button), `SharedArrayBuffer` non-destructive signaling (`pollSignal`), aborted subtree score fix in `CarbonAiPlayer`, COOP/COEP in `staticwebapp.config.json`. |
 | **5. Frontend Updates While Thinking** | **Poor** — `OnAnalysisUpdated` re-rendered `Home`; `Board.razor` re-rendered all 225–400 SVG intersections on *every* property change (including 4 Hz clock ticks). | **Excellent** — Worker `ProgressPoster` throttles to 100ms; standalone `<AnalysisPanel>` isolates 10 Hz telemetry from `<Board>`. | **Excellent** — Full parity: Standalone `<AnalysisPanel>`, `_renderPending` batching in both `<Board>` and `<AnalysisPanel>`, property filtering ignoring clock ticks in `<Board.razor>`. |
 | **6. Settings & Theme Persistence** | **Missing** — Page reload reset all settings; `ThemeName` (`Wood`/`Dark`/`Classic`) was defined in VM but never rendered. | **Excellent** — `ISettingsStore` + `LocalStorageSettingsStore` persists all settings and visual preferences. | **Excellent** — Full parity: `ISettingsStore` + `LocalStorageSettingsStore` (`gomoku.settings`), live dynamic board theme rendering (`Wood`, `Dark`, `Classic`) in SVG and `DialogHost.razor`. |
-| **7. Startup & Documentation Polish** | **Fair** — Static text; `Docs.razor` had 2-arg `scrollTo` bug and lacked `docs.css`; stale files in `wwwroot/content/brain`. | **Excellent** — SVG `--blazor-load-percentage` progress ring; full `docs.css` styling and working `#fragment` scroll. | **Excellent** — Full parity: SVG `--blazor-load-percentage` progress ring in `index.html` and `app.css`, dedicated `docs.css`, fixed `scrollTo` and `render` error reporting in `Docs.razor`, and removed stale duplicate files. |
+| **7. Startup & Documentation Polish** | **Fair** — Static text; `Docs.razor` had 2-arg `scrollTo` bug and lacked `docs.css`; stale files in `wwwroot/content/docs`. | **Excellent** — SVG `--blazor-load-percentage` progress ring; full `docs.css` styling and working `#fragment` scroll. | **Excellent** — Full parity: SVG `--blazor-load-percentage` progress ring in `index.html` and `app.css`, dedicated `docs.css`, fixed `scrollTo` and `render` error reporting in `Docs.razor`, and removed stale duplicate files. |
 
 ---
 
@@ -161,7 +161,7 @@ private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.Pr
 #### 4.3 Documentation Fixes (`Docs.razor`, `docs.css`, & `Gomoku.Web.csproj`)
 * Fix `Docs.razor:152` to call `_module.InvokeVoidAsync("scrollTo", Fragment())` (1 argument instead of 2) and capture the error return string from `_module.InvokeAsync<string>("render", _article, Fragment())`.
 * Add `wwwroot/css/docs.css` (matching Checkers/Stello) and link it in `wwwroot/index.html`, removing the minimal `.docs` rules from `app.css`.
-* Update `CopyBrainDocs` in `Gomoku.Web.csproj` (and clean `wwwroot/content/brain`) so stale renamed markdown files (`14-benchmarks-and-performance.md`, `15-glossary.md`, `16-references.md`) are removed.
+* Update `CopyDocs` in `Gomoku.Web.csproj` (and clean `wwwroot/content/docs`) so stale renamed markdown files (`14-benchmarks-and-performance.md`, `15-glossary.md`, `16-references.md`) are removed.
 
 ---
 
@@ -371,7 +371,7 @@ public interface ISettingsStore
 #### 4.3 Upgrade `wwwroot/css/app.css`, `wwwroot/index.html`, `Pages/Docs.razor`, & `wwwroot/css/docs.css`
 1. Upgrade `app.css` with `100dvh`, `container-type: inline-size`, orientation-aware mobile portrait/landscape breakpoints, CSS Grid `.dialog-with-picture`, `@media (prefers-reduced-motion: reduce)`, `.btn-warning` for Move Now, and SVG `--blazor-load-percentage` progress ring styles.
 2. Update `wwwroot/index.html` to include `<link rel="stylesheet" href="css/docs.css" />` and the `<svg class="loading-progress">` startup indicator.
-3. Add `wwwroot/css/docs.css` (matching Checkers/Stello), fix `Pages/Docs.razor` (`scrollTo` 1-argument call and `render` error handling), and clean stale markdown files in `wwwroot/content/brain`.
+3. Add `wwwroot/css/docs.css` (matching Checkers/Stello), fix `Pages/Docs.razor` (`scrollTo` 1-argument call and `render` error handling), and clean stale markdown files in `wwwroot/content/docs`.
 
 ---
 

@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const filePath = 'docs/brain/15-benchmarks-and-performance.md';
+const filePath = 'docs/15-benchmarks-and-performance.md';
 let content = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
 
 // 1. Line 10: Cand[64] -> MaxCand (256)
